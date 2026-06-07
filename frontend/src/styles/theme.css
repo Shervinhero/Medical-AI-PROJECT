@@ -1,0 +1,124 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --ai-cyan: #22d3ee;
+  --ai-violet: #a855f7;
+  --ai-emerald: #34d399;
+  --risk-critical: #f87171;
+  --risk-high: #fb923c;
+  --risk-moderate: #facc15;
+  --glow-cyan: 0 0 40px rgba(34, 211, 238, 0.35);
+  --glow-violet: 0 0 50px rgba(168, 85, 247, 0.25);
+}
+
+@keyframes ai-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes glow-border {
+  0%,
+  100% {
+    border-color: rgba(34, 211, 238, 0.2);
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.1);
+  }
+  50% {
+    border-color: rgba(34, 211, 238, 0.45);
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.2);
+  }
+}
+
+.ai-pulse {
+  animation: ai-pulse 2.5s ease-in-out infinite;
+}
+
+.scan-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(34, 211, 238, 0.8),
+    transparent
+  );
+  animation: scan-line 2.2s ease-in-out infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #94a3b8 0%,
+    #e2e8f0 50%,
+    #94a3b8 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+.holographic-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(34, 211, 238, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+}
+
+.glow-critical {
+  box-shadow: 0 0 24px rgba(248, 113, 113, 0.2);
+}
+
+.glow-cyan-ring {
+  box-shadow: var(--glow-cyan);
+}

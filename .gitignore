@@ -1,0 +1,40 @@
+# ---- Datasets (rebuild via: python -m ai.build_unified_dataset --clean) ----
+datasetMR/
+data/
+
+# ---- Runtime uploads & generated studies ----
+backend/uploads/
+data/uploads/
+data/radiology/
+
+# ---- Model weights (large binaries; keep metadata/json/png) ----
+*.pt
+backend/models/radiology/runs/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# ---- Secrets / env ----
+.env
+*.env
+!*.env.example
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+frontend/node_modules/
+frontend/.next/
+
+# ---- OS / IDE ----
+.DS_Store
+.idea/
+*.iml
+
+# ---- Proposal build previews ----
+proposal/_preview_*.png
+proposal/_hi_*.png

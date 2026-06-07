@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "../styles/theme.css";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.25);
+}
+
+body {
+  font-feature-settings: "ss01", "cv01";
+}
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+}
+
+.grid-glow {
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 40% 10%, black, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-pulse,
+  .scan-line::after,
+  .shimmer-text {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "checkpoint": "/Users/shervin/IdeaProjects/medical-ai-platform/backend/models/radiology/best.pt",
+  "architecture": "resnet50",
+  "class_names": [
+    "NORMAL",
+    "PNEUMONIA",
+    "TUBERCULOSIS"
+  ],
+  "test_metrics": {
+    "loss": 0.41828823874532073,
+    "accuracy": 0.9126,
+    "samples": 1350,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.9312,
+        "recall": 0.9231,
+        "f1": 0.9271,
+        "support": 806
+      },
+      "PNEUMONIA": {
+        "precision": 0.8632,
+        "recall": 0.9923,
+        "f1": 0.9233,
+        "support": 388
+      },
+      "TUBERCULOSIS": {
+        "precision": 0.981,
+        "recall": 0.6603,
+        "f1": 0.7893,
+        "support": 156
+      }
+    },
+    "macro_f1": 0.8799,
+    "confusion_matrix": [
+      [
+        744,
+        60,
+        2
+      ],
+      [
+        3,
+        385,
+        0
+      ],
+      [
+        52,
+        1,
+        103
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "NORMAL",
+      "PNEUMONIA",
+      "TUBERCULOSIS"
+    ]
+  },
+  "sample_inference": [
+    {
+      "file": "d9ff3d10c6a71f4612244eba1a0990cc4fa83caddac2ef06b296e392e61fb2d4_Normal-1182.png",
+      "true_label": "NORMAL",
+      "predicted": "NORMAL",
+      "confidence": 0.9999445676803589,
+      "correct": true,
+      "probabilities": {
+        "NORMAL": 0.9999,
+        "PNEUMONIA": 0.0,
+        "TUBERCULOSIS": 0.0
+      }
+    },
+    {
+      "file": "dd552fddc0aa0ff50a2a4d020abf1d484c2f41aabd78b425a3d5adc2b4d7e0d5_Normal-434.png",
+      "true_label": "NORMAL",
+      "predicted": "NORMAL",
+      "confidence": 0.9916068315505981,
+      "correct": true,
+      "probabilities": {
+        "NORMAL": 0.9916,
+        "PNEUMONIA": 0.0022,
+        "TUBERCULOSIS": 0.0062
+      }
+    },
+    {
+      "file": "d4002c8575de43ba23551b2a0f2a2bab22df3555bded9c2ea496a49e94d1dc75_Normal-1492.png",
+      "true_label": "NORMAL",
+      "predicted": "NORMAL",
+      "confidence": 0.8536564707756042,
+      "correct": true,
+      "probabilities": {
+        "NORMAL": 0.8537,
+        "PNEUMONIA": 0.0247,
+        "TUBERCULOSIS": 0.1216
+      }
+    },
+    {
+      "file": "9c426cadc7f11a52c36c1e2561b61e397874952c7c363da43c3d2f4397a53cf0_person3_virus_15.jpeg",
+      "true_label": "PNEUMONIA",
+      "predicted": "PNEUMONIA",
+      "confidence": 0.9860563278198242,
+      "correct": true,
+      "probabilities": {
+        "NORMAL": 0.013,
+        "PNEUMONIA": 0.9861,
+        "TUBERCULOSIS": 0.001
+      }
+    },
+    {
+      "file": "d4156caae3d53e17c34a5b2d512d57a75f3e057a05a20d3a05f02b0f2f783a87_person158_bacteria_742.jpeg",
+      "true_label": "PNEUMONIA",
+      "predicted": "PNEUMONIA",
+      "confidence": 0.9998542070388794,
+      "correct": true,
+      "probabilities": {
+        "NORMAL": 0.0001,
+        "PNEUMONIA": 0.9999,
+        "TUBERCULOSIS": 0.0
+      }
+    },
+    {
+      "file": "c0a33dd543421f0b9a3c4b683ca564d625e83c9e69ab6382792f6b8d6bcb29e5_person122_bacteria_583.jpeg",
+      "true_label": "PNEUMONIA",
+      "predicted": "PNEUMONIA",
+      "confidence": 0.9995684027671814,
+      "correct": true,
+      "probabilities": {
+        "NORMAL": 0.0002,
+        "PNEUMONIA": 0.9996,
+        "TUBERCULOSIS": 0.0002
+      }
+    },
+    {
+      "file": "fd556ea992ba5b55950a42fc124acda73699d91e6724491636494b8c3536d3f4_Tuberculosis-351.png",
+      "true_label": "TUBERCULOSIS",
+      "predicted": "TUBERCULOSIS",
+      "confidence": 0.9998959302902222,
+      "correct": true,
+      "probabilities": {
+        "NORMAL": 0.0001,
+        "PNEUMONIA": 0.0,
+        "TUBERCULOSIS": 0.9999
+      }
+    },
+    {
+      "file": "9dff288007ff1fdc1fea07771ff81d60de255a41df20d701f880f581f280f082_Tuberculosis-89.png",
+      "true_label": "TUBERCULOSIS",
+      "predicted": "TUBERCULOSIS",
+      "confidence": 0.9996341466903687,
+      "correct": true,
+      "probabilities": {
+        "NORMAL": 0.0003,
+        "PNEUMONIA": 0.0001,
+        "TUBERCULOSIS": 0.9996
+      }
+    },
+    {
+      "file": "99df7ffa86ff1fc9857f5a82934dc6a2be52ec28aa98f1a0ea81a800e285ea10_Tuberculosis-153.png",
+      "true_label": "TUBERCULOSIS",
+      "predicted": "TUBERCULOSIS",
+      "confidence": 0.9999139308929443,
+      "correct": true,
+      "probabilities": {
+        "NORMAL": 0.0,
+        "PNEUMONIA": 0.0,
+        "TUBERCULOSIS": 0.9999
+      }
+    }
+  ],
+  "confusion_matrix_image": "/Users/shervin/IdeaProjects/medical-ai-platform/backend/models/radiology/confusion_matrix.png"
+}

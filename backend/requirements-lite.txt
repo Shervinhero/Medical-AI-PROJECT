@@ -1,0 +1,4 @@
+# Lightweight install without torch/transformers (regex + local chat mode)
+-r requirements.txt
+# Override: comment out heavy packages if needed
+# sentence-transformers and torch omitted — use hash embeddings fallback

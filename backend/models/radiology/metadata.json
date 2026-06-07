@@ -1,0 +1,124 @@
+{
+  "version": "v2_shenzhen_20260528",
+  "built_at": "2026-06-01T19:27:28.176043+00:00",
+  "architecture": "densenet121",
+  "image_size": 224,
+  "num_classes": 3,
+  "class_names": [
+    "NORMAL",
+    "PNEUMONIA",
+    "TUBERCULOSIS"
+  ],
+  "class_weighting": "weighted_cross_entropy",
+  "class_weights": [
+    0.7122946977615356,
+    0.743376612663269,
+    3.986072540283203
+  ],
+  "best_val_accuracy": 0.9879,
+  "test_metrics": {
+    "loss": 0.4455344160064555,
+    "accuracy": 0.9111,
+    "samples": 1350,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.99,
+        "recall": 0.8598,
+        "f1": 0.9203,
+        "support": 806
+      },
+      "PNEUMONIA": {
+        "precision": 0.7955,
+        "recall": 0.9923,
+        "f1": 0.883,
+        "support": 388
+      },
+      "TUBERCULOSIS": {
+        "precision": 0.9157,
+        "recall": 0.9744,
+        "f1": 0.9441,
+        "support": 156
+      }
+    },
+    "macro_f1": 0.9158,
+    "confusion_matrix": [
+      [
+        693,
+        99,
+        14
+      ],
+      [
+        3,
+        385,
+        0
+      ],
+      [
+        4,
+        0,
+        152
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "NORMAL",
+      "PNEUMONIA",
+      "TUBERCULOSIS"
+    ]
+  },
+  "dataset_version": "/Users/shervin/IdeaProjects/medical-ai-platform/datasetMR/versions/v2_shenzhen_20260528/data",
+  "shenzhen_merge": {
+    "shenzhen_added": {
+      "NORMAL": 326,
+      "PNEUMONIA": 1,
+      "TUBERCULOSIS": 335
+    },
+    "phash_duplicates_skipped": 17607,
+    "before_totals": {
+      "NORMAL": 5079,
+      "PNEUMONIA": 4245,
+      "TUBERCULOSIS": 697
+    },
+    "after_totals": {
+      "NORMAL": 5405,
+      "PNEUMONIA": 4246,
+      "TUBERCULOSIS": 1028
+    }
+  },
+  "tuberculosis_comparison": {
+    "before": {
+      "precision": 0.9811,
+      "recall": 0.9811,
+      "f1": 0.9811,
+      "support": 106
+    },
+    "after": {
+      "precision": 0.9157,
+      "recall": 0.9744,
+      "f1": 0.9441,
+      "support": 156
+    }
+  },
+  "production_replaced": false,
+  "comparison": [
+    {
+      "architecture": "resnet50",
+      "val_accuracy": 0.9838,
+      "test_accuracy": 0.9185,
+      "test_macro_f1": 0.9185,
+      "tb_f1": 0.9297
+    },
+    {
+      "architecture": "densenet121",
+      "val_accuracy": 0.9879,
+      "test_accuracy": 0.9111,
+      "test_macro_f1": 0.9158,
+      "tb_f1": 0.9441
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "val_accuracy": 0.9838,
+      "test_accuracy": 0.8985,
+      "test_macro_f1": 0.8964,
+      "tb_f1": 0.8988
+    }
+  ]
+}

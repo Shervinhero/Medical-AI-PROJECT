@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/Users/shervin/IdeaProjects/medical-ai-platform/backend/.venv/bin/python -c 'import matplotlib; print\\('\\\\''mpl'\\\\'', matplotlib.__version__\\)')",
+      "Bash(/Users/shervin/IdeaProjects/medical-ai-platform/backend/.venv/bin/python -c 'import PIL; print\\('\\\\''pillow ok'\\\\''\\)')",
+      "Bash(/Users/shervin/IdeaProjects/medical-ai-platform/backend/.venv/bin/python -m pip install fpdf2 -q)",
+      "Bash(/Users/shervin/IdeaProjects/medical-ai-platform/backend/.venv/bin/python -m pip install pypdfium2 -q)"
+    ]
+  }
+}
