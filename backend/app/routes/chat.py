@@ -10,8 +10,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.ai.rag import build_clinical_context, generate_response_stream
+from app.core.deps import get_current_user
 from app.database.session import get_db
 from app.models.report import Report
+from app.models.user import User
 
 router = APIRouter()
 
@@ -28,19 +30,27 @@ class ChatRequest(BaseModel):
 
 
 @router.post("/chat")
-async def chat(req: ChatRequest, db: Session = Depends(get_db)):
+async def chat(
+    req: ChatRequest,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
     """Non-streaming chat (full response)."""
-    tokens = list(_prepare_stream(db, req))
+    tokens = list(_prepare_stream(db, req, user))
     return {"response": "".join(tokens)}
 
 
 @router.post("/chat/stream")
-async def chat_stream(req: ChatRequest, db: Session = Depends(get_db)):
+async def chat_stream(
+    req: ChatRequest,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
     """SSE streaming clinical AI assistant."""
 
     def event_generator():
         try:
-            for token in _prepare_stream(db, req):
+            for token in _prepare_stream(db, req, user):
                 yield f"data: {json.dumps({'token': token})}\n\n"
             yield f"data: {json.dumps({'done': True})}\n\n"
         except Exception as e:
@@ -57,7 +67,7 @@ async def chat_stream(req: ChatRequest, db: Session = Depends(get_db)):
     )
 
 
-def _prepare_stream(db: Session, req: ChatRequest):
+def _prepare_stream(db: Session, req: ChatRequest, user: User):
     ai_result = None
     if req.report_id:
         try:
@@ -65,7 +75,11 @@ def _prepare_stream(db: Session, req: ChatRequest):
         except ValueError as e:
             raise HTTPException(status_code=400, detail="Invalid report_id") from e
 
-        report = db.execute(select(Report).where(Report.id == rid)).scalar_one_or_none()
+        # Scope the report lookup to the authenticated user so no one can
+        # chat over another user's report by guessing its id.
+        report = db.execute(
+            select(Report).where(Report.id == rid, Report.user_id == user.id)
+        ).scalar_one_or_none()
         if not report:
             raise HTTPException(status_code=404, detail="Report not found")
         ai_result = report.ai_result

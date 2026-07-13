@@ -4,9 +4,10 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import desc, select
 from sqlalchemy.orm import Session
 
-from app.core.deps import get_optional_user
+from app.core.deps import get_current_user
 from app.database.session import get_db
 from app.models.report import Report
+from app.models.user import User
 
 
 router = APIRouter()
@@ -15,12 +16,15 @@ router = APIRouter()
 @router.get("/reports")
 def list_reports(
     db: Session = Depends(get_db),
-    user=Depends(get_optional_user),
+    user: User = Depends(get_current_user),
 ):
-    stmt = select(Report).order_by(desc(Report.created_at)).limit(200)
-    if user is not None:
-        # Own reports + legacy uploads created before auth (user_id NULL)
-        stmt = stmt.where((Report.user_id == user.id) | (Report.user_id.is_(None)))
+    # Scope strictly to the authenticated user's own reports.
+    stmt = (
+        select(Report)
+        .where(Report.user_id == user.id)
+        .order_by(desc(Report.created_at))
+        .limit(200)
+    )
     items = db.execute(stmt).scalars().all()
     return [
         {

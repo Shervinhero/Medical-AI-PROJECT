@@ -100,12 +100,26 @@ _RADIOLOGY_STATEMENTS = [
     """,
 ]
 
+# Per-user isolation: user_id is mandatory on all owned data. These run last so
+# the columns/tables already exist. SET NOT NULL is idempotent; it will fail
+# loudly only if orphaned (user_id IS NULL) rows still exist — which is the
+# intended guard for a clean, per-user database.
+_ENFORCE_STATEMENTS = [
+    "ALTER TABLE reports ALTER COLUMN user_id SET NOT NULL",
+    "ALTER TABLE radiology_studies ALTER COLUMN user_id SET NOT NULL",
+]
+
 
 def ensure_phase3_schema() -> None:
     """Apply auth + Phase 3 + radiology tables if missing (safe on every startup)."""
     try:
         with engine.begin() as conn:
-            for stmt in _AUTH_STATEMENTS + _PHASE3_STATEMENTS + _RADIOLOGY_STATEMENTS:
+            for stmt in (
+                _AUTH_STATEMENTS
+                + _PHASE3_STATEMENTS
+                + _RADIOLOGY_STATEMENTS
+                + _ENFORCE_STATEMENTS
+            ):
                 conn.execute(text(stmt))
         logger.info("schema_phase3_ok")
     except Exception as e:

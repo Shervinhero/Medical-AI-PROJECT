@@ -11,7 +11,7 @@ from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.ai.vector_store import index_report
-from app.core.deps import get_optional_user
+from app.core.deps import get_current_user
 from app.database.session import get_db
 from app.models.report import Report
 from app.models.user import User
@@ -39,7 +39,7 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 async def upload_report(
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
-    user: User | None = Depends(get_optional_user),
+    user: User = Depends(get_current_user),
 ):
     filename = file.filename or "upload.pdf"
     lower = filename.lower()
@@ -67,7 +67,7 @@ async def upload_report(
         extracted_text=extracted_text,
         ai_result=ai_result,
         extraction_meta=extraction_meta,
-        user_id=user.id if user else None,
+        user_id=user.id,
     )
     safe_name = f"{datetime.utcnow().strftime('%Y%m%dT%H%M%S')}_{filename}"
     out_path = UPLOAD_DIR / safe_name

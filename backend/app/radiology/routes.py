@@ -10,7 +10,7 @@ from sqlalchemy import desc, select
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
-from app.core.deps import get_optional_user
+from app.core.deps import get_current_user
 from app.database.session import get_db
 from app.models.radiology_study import RadiologyStudy
 from app.models.user import User
@@ -31,7 +31,7 @@ def radiology_status():
 async def upload_radiology_study(
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
-    user: User | None = Depends(get_optional_user),
+    user: User = Depends(get_current_user),
 ):
     filename = file.filename or "xray.png"
     lower = filename.lower()
@@ -59,7 +59,7 @@ async def upload_radiology_study(
 
     study = RadiologyStudy(
         id=study_id,
-        user_id=user.id if user else None,
+        user_id=user.id,
         filename=filename,
         diagnosis=ai_payload["diagnosis"],
         confidence=ai_payload["confidence"],
@@ -92,13 +92,15 @@ async def upload_radiology_study(
 @router.get("/studies")
 def list_radiology_studies(
     db: Session = Depends(get_db),
-    user: User | None = Depends(get_optional_user),
+    user: User = Depends(get_current_user),
 ):
-    stmt = select(RadiologyStudy).order_by(desc(RadiologyStudy.created_at)).limit(100)
-    if user is not None:
-        stmt = stmt.where(
-            (RadiologyStudy.user_id == user.id) | (RadiologyStudy.user_id.is_(None))
-        )
+    # Scope strictly to the authenticated user's own studies.
+    stmt = (
+        select(RadiologyStudy)
+        .where(RadiologyStudy.user_id == user.id)
+        .order_by(desc(RadiologyStudy.created_at))
+        .limit(100)
+    )
     rows = db.execute(stmt).scalars().all()
     return [
         {
@@ -118,9 +120,13 @@ def list_radiology_studies(
 
 
 @router.get("/studies/{study_id}")
-def get_radiology_study(study_id: uuid.UUID, db: Session = Depends(get_db)):
+def get_radiology_study(
+    study_id: uuid.UUID,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
     study = db.get(RadiologyStudy, study_id)
-    if not study:
+    if not study or study.user_id != user.id:
         raise HTTPException(status_code=404, detail="Study not found.")
     return {
         "id": str(study.id),
@@ -138,9 +144,13 @@ def get_radiology_study(study_id: uuid.UUID, db: Session = Depends(get_db)):
 
 
 @router.get("/studies/{study_id}/heatmap")
-def get_study_heatmap(study_id: uuid.UUID, db: Session = Depends(get_db)):
+def get_study_heatmap(
+    study_id: uuid.UUID,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
     study = db.get(RadiologyStudy, study_id)
-    if not study or not study.heatmap_path:
+    if not study or study.user_id != user.id or not study.heatmap_path:
         raise HTTPException(status_code=404, detail="Heatmap not found.")
     path = Path(study.heatmap_path)
     if not path.is_file():

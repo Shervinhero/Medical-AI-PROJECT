@@ -16,8 +16,9 @@ class RadiologyStudy(Base):
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
     )
-    user_id: Mapped[uuid.UUID | None] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("users.id"), nullable=True, index=True
+    # Every study must belong to a user — enforced at both ORM and DB level.
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id"), nullable=False, index=True
     )
     filename: Mapped[str] = mapped_column(String(512), nullable=False)
     diagnosis: Mapped[str] = mapped_column(String(64), nullable=False)
