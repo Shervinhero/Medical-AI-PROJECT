@@ -3,6 +3,7 @@
 import Navbar from "@/components/navbar/navbar";
 import Sidebar from "@/components/sidebar/sidebar";
 import AmbientBackground from "@/components/shell/ambient-background";
+import RouteGuard from "@/components/shell/route-guard";
 import { AuthProvider } from "@/providers/auth-provider";
 import { ReportsProvider } from "@/providers/reports-provider";
 
@@ -15,7 +16,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <Sidebar />
         <div className="flex-1 min-w-0 flex flex-col">
           <Navbar />
-          <div className="flex-1 relative">{children}</div>
+          <div className="flex-1 relative">
+            <RouteGuard>{children}</RouteGuard>
+          </div>
         </div>
       </div>
     </ReportsProvider>

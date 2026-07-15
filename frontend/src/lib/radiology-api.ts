@@ -63,3 +63,21 @@ export async function fetchRadiologyStudy(id: string) {
 export function radiologyHeatmapUrl(studyId: string): string {
   return `${API_BASE_URL}/radiology/studies/${studyId}/heatmap`;
 }
+
+/**
+ * The heatmap endpoint is auth-protected and ownership-scoped, so a plain
+ * <img src> (which cannot send an Authorization header) would 404. Fetch the
+ * image as a blob with the bearer token and return an object URL instead.
+ * The caller is responsible for URL.revokeObjectURL() when done.
+ */
+export async function fetchRadiologyHeatmapObjectUrl(
+  studyId: string,
+): Promise<string> {
+  const res = await fetch(radiologyHeatmapUrl(studyId), {
+    cache: "no-store",
+    headers: authHeaders(),
+  });
+  if (!res.ok) throw new ApiError("Heatmap not found", res.status);
+  const blob = await res.blob();
+  return URL.createObjectURL(blob);
+}

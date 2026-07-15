@@ -8,10 +8,10 @@ import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import { ApiError } from "@/lib/api";
 import {
+  fetchRadiologyHeatmapObjectUrl,
   fetchRadiologyStatus,
   fetchRadiologyStudies,
   fetchRadiologyStudy,
-  radiologyHeatmapUrl,
   uploadRadiologyImage,
 } from "@/lib/radiology-api";
 import type {
@@ -31,6 +31,7 @@ export default function RadiologyPage() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [modelLoaded, setModelLoaded] = useState<boolean | null>(null);
+  const [heatmapSrc, setHeatmapSrc] = useState<string | null>(null);
 
   const loadStudies = useCallback(async () => {
     try {
@@ -71,7 +72,30 @@ export default function RadiologyPage() {
     [loadStudies],
   );
 
-  const heatmapSrc = selectedId ? radiologyHeatmapUrl(selectedId) : null;
+  // Load the ownership-scoped heatmap as an authenticated blob (an <img>/Image
+  // element cannot attach the bearer token itself). Revoke the object URL on change.
+  useEffect(() => {
+    if (!selectedId) {
+      setHeatmapSrc(null);
+      return;
+    }
+    let objectUrl: string | null = null;
+    let cancelled = false;
+    fetchRadiologyHeatmapObjectUrl(selectedId)
+      .then((url) => {
+        if (cancelled) {
+          URL.revokeObjectURL(url);
+          return;
+        }
+        objectUrl = url;
+        setHeatmapSrc(url);
+      })
+      .catch(() => setHeatmapSrc(null));
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [selectedId]);
 
   return (
     <section className="p-6 lg:p-10 max-w-[1600px] mx-auto">
